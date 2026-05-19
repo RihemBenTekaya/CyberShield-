@@ -1,0 +1,58 @@
+syntax = "proto3";
+package auth;
+
+service AuthService {
+  rpc Register         (RegisterRequest)  returns (RegisterResponse);
+  rpc Login            (LoginRequest)     returns (LoginResponse);
+  rpc ValidateToken    (ValidateRequest)  returns (ValidateResponse);
+  rpc GetUser          (GetUserRequest)   returns (UserResponse);
+  rpc GetLoginAttempts (AttemptsRequest)  returns (AttemptsResponse);
+}
+
+message RegisterRequest {
+  string username = 1;
+  string email    = 2;
+  string password = 3;
+}
+message RegisterResponse {
+  bool   success = 1;
+  string message = 2;
+  string user_id = 3;
+}
+
+message LoginRequest {
+  string username   = 1;
+  string password   = 2;
+  string ip_address = 3;
+}
+message LoginResponse {
+  bool   success = 1;
+  string token   = 2;
+  string role    = 3;
+  string message = 4;
+  string user_id = 5;
+}
+
+message ValidateRequest  { string token = 1; }
+message ValidateResponse {
+  bool   valid   = 1;
+  string user_id = 2;
+  string role    = 3;
+}
+
+message GetUserRequest { string user_id = 1; }
+message UserResponse {
+  string id         = 1;
+  string username   = 2;
+  string email      = 3;
+  string role       = 4;
+  string created_at = 5;
+}
+
+message AttemptsRequest { string user_id = 1; int32 limit = 2; }
+message AttemptsResponse { repeated LoginAttempt attempts = 1; int32 total = 2; }
+message LoginAttempt {
+  string ip_address = 1;
+  bool   success    = 2;
+  string timestamp  = 3;
+}

@@ -1,0 +1,45 @@
+syntax = "proto3";
+package alert;
+
+service AlertService {
+  rpc GetAlerts         (AlertFilter)   returns (AlertList);
+  rpc GetAlertById      (AlertRequest)  returns (Alert);
+  rpc UpdateAlertStatus (StatusUpdate)  returns (Alert);
+  rpc GetAlertStats     (StatsRequest)  returns (AlertStats);
+}
+
+enum Severity { LOW = 0; MEDIUM = 1; HIGH = 2; }
+enum AlertStatus { OPEN = 0; ACKNOWLEDGED = 1; RESOLVED = 2; }
+
+message Alert {
+  string      id          = 1;
+  string      incident_id = 2;
+  Severity    severity    = 3;
+  string      type        = 4;
+  string      title       = 5;
+  string      message     = 6;
+  AlertStatus status      = 7;
+  string      created_at  = 8;
+}
+message AlertList  { repeated Alert alerts = 1; int32 total = 2; }
+message AlertRequest { string id = 1; }
+message StatsRequest {}
+
+message AlertFilter {
+  AlertStatus status   = 1;
+  Severity    severity = 2;
+  int32       limit    = 3;
+  bool        filter_by_status   = 4;
+  bool        filter_by_severity = 5;
+}
+message StatusUpdate { string id = 1; AlertStatus status = 2; }
+
+message AlertStats {
+  int32 total        = 1;
+  int32 open         = 2;
+  int32 acknowledged = 3;
+  int32 resolved     = 4;
+  int32 high         = 5;
+  int32 medium       = 6;
+  int32 low          = 7;
+}

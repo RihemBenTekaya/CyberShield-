@@ -1,0 +1,19 @@
+{
+  "name": "cybershield",
+  "version": "1.0.0",
+  "description": "CyberShield – Intelligent Cybersecurity Incident Detection Platform",
+  "scripts": {
+    "install:all": "cd auth-service && npm install && cd ../threat-service && npm install && cd ../alert-service && npm install && cd ../report-service && npm install && cd ../api-gateway && npm install && cd ../dashboard && npm install",
+    "start:auth":    "cd auth-service    && npm start",
+    "start:threat":  "cd threat-service  && npm start",
+    "start:alert":   "cd alert-service   && npm start",
+    "start:report":  "cd report-service  && npm start",
+    "start:gateway": "cd api-gateway     && npm start",
+    "start:dashboard": "cd dashboard && npm start",
+    "simulate": "node scripts/simulate.js all",
+    "docker:up":   "docker-compose up --build -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": ["microservices", "grpc", "kafka", "graphql", "cybersecurity", "nodejs"]
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+package report;
+
+service ReportService {
+  rpc GetDashboardStats (DashboardRequest) returns (DashboardStats);
+  rpc GetReport         (ReportRequest)    returns (Report);
+  rpc GetTopThreats     (TopRequest)       returns (TopThreats);
+  rpc GetTimeline       (TimelineRequest)  returns (Timeline);
+}
+
+message DashboardRequest { string period = 1; }
+message ReportRequest    { string period = 1; string date = 2; }
+message TopRequest       { int32 limit = 1; }
+message TimelineRequest  { string from = 1; string to = 2; }
+
+message DashboardStats {
+  int32 total_threats   = 1;
+  int32 high_severity   = 2;
+  int32 medium_severity = 3;
+  int32 low_severity    = 4;
+  int32 open_alerts     = 5;
+  int32 resolved_alerts = 6;
+  repeated TypeCount by_type = 7;
+}
+
+message Report {
+  string id           = 1;
+  string period       = 2;
+  string date         = 3;
+  int32  total        = 4;
+  repeated TypeCount     by_type     = 5;
+  repeated SeverityCount by_severity = 6;
+}
+
+message TopThreats { repeated ThreatEntry entries = 1; }
+message ThreatEntry { string ip = 1; int32 count = 2; string last_seen = 3; }
+
+message Timeline { repeated TimelinePoint points = 1; }
+message TimelinePoint { string timestamp = 1; int32 count = 2; string type = 3; }
+
+message TypeCount     { string type = 1; int32 count = 2; }
+message SeverityCount { string severity = 1; int32 count = 2; }

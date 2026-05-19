@@ -1,0 +1,39 @@
+syntax = "proto3";
+package threat;
+
+service ThreatService {
+  rpc GetIncidents    (IncidentFilter)  returns (IncidentList);
+  rpc GetIncidentById (IncidentRequest) returns (Incident);
+  rpc GetStats        (StatsRequest)   returns (ThreatStats);
+}
+
+message IncidentFilter {
+  string type  = 1;
+  string from  = 2;
+  string to    = 3;
+  int32  limit = 4;
+}
+message IncidentRequest { string id = 1; }
+message StatsRequest    { string period = 1; }
+
+message Incident {
+  string id          = 1;
+  string type        = 2;
+  string source_ip   = 3;
+  string user_id     = 4;
+  string description = 5;
+  string raw_event   = 6;
+  string detected_at = 7;
+}
+message IncidentList {
+  repeated Incident incidents = 1;
+  int32 total = 2;
+}
+
+message ThreatStats {
+  int32 total        = 1;
+  int32 brute_force  = 2;
+  int32 suspicious   = 3;
+  int32 phishing     = 4;
+  int32 privilege    = 5;
+}

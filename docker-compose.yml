@@ -1,0 +1,99 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.4.0
+    depends_on: [zookeeper]
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "50051:50051"
+    environment:
+      GRPC_PORT: 50051
+      JWT_SECRET: cybershield_secret_2025
+      KAFKA_BROKER: kafka:29092
+    depends_on: [kafka]
+    volumes:
+      - ./auth-service/data:/app/data
+      - ./proto:/proto
+
+  threat-service:
+    build: ./threat-service
+    ports:
+      - "50052:50052"
+    environment:
+      GRPC_PORT: 50052
+      KAFKA_BROKER: kafka:29092
+    depends_on: [kafka]
+    volumes:
+      - ./threat-service/data:/app/data
+      - ./proto:/proto
+
+  alert-service:
+    build: ./alert-service
+    ports:
+      - "50053:50053"
+    environment:
+      GRPC_PORT: 50053
+      KAFKA_BROKER: kafka:29092
+    depends_on: [kafka]
+    volumes:
+      - ./alert-service/data:/app/data
+      - ./proto:/proto
+
+  report-service:
+    build: ./report-service
+    ports:
+      - "50054:50054"
+    environment:
+      GRPC_PORT: 50054
+      KAFKA_BROKER: kafka:29092
+    depends_on: [kafka]
+    volumes:
+      - ./report-service/data:/app/data
+      - ./proto:/proto
+
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      JWT_SECRET: cybershield_secret_2025
+      AUTH_SERVICE_URL: auth-service:50051
+      THREAT_SERVICE_URL: threat-service:50052
+      ALERT_SERVICE_URL: alert-service:50053
+      REPORT_SERVICE_URL: report-service:50054
+    depends_on:
+      - auth-service
+      - threat-service
+      - alert-service
+      - report-service
+    volumes:
+      - ./proto:/proto
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+
