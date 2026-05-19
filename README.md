@@ -1,14 +1,14 @@
-# 🛡️ CyberShield — Intelligent Cybersecurity Incident Detection Platform
+# CyberShield — Intelligent Cybersecurity Incident Detection Platform
 
-> Mini-projet Microservices — SoA et Microservices — Dr. Salah Gontara — A.U. 2025-26
+> Mini-projet Microservices — SoA et Microservices — Dr. Salah Gontara 
 
-## 📋 Description
+## Description
 
 CyberShield est une plateforme de détection d'incidents de cybersécurité inspirée des systèmes SIEM (Security Information and Event Management). Elle surveille les tentatives d'authentification, détecte les comportements suspects par règles, génère des alertes en temps réel et produit des rapports analytiques.
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 Client (React Dashboard)
@@ -50,7 +50,7 @@ Client (React Dashboard)
 
 ---
 
-## 📦 Structure du projet
+## Structure du projet
 
 ```
 cybershield/
@@ -72,18 +72,14 @@ cybershield/
 
 ---
 
-## 🚀 Installation & Démarrage
+##  Installation & Démarrage
 
 ### Prérequis
 - Node.js 20+
 - Docker + Docker Compose
 - Git
 
-### Option 1 — Docker Compose (recommandé)
-
-```bash
-git clone https://github.com/votre-org/cybershield.git
-cd cybershield
+## Docker Compose 
 
 # Démarrer Kafka + tous les services
 docker-compose up --build -d
@@ -97,33 +93,11 @@ docker-compose ps
 # Dashboard React : http://localhost:3000
 ```
 
-### Option 2 — Local (développement)
 
-```bash
-# 1. Kafka via Docker uniquement
-docker run -d --name kafka -p 9092:9092 \
-  -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092 \
-  -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
-  apache/kafka:latest
-
-# 2. Installer toutes les dépendances
-npm run install:all
-
-# 3. Démarrer chaque service dans un terminal séparé
-cd auth-service    && npm start   # Terminal 1
-cd threat-service  && npm start   # Terminal 2
-cd alert-service   && npm start   # Terminal 3
-cd report-service  && npm start   # Terminal 4
-cd api-gateway     && npm start   # Terminal 5
-cd dashboard       && npm start   # Terminal 6
-
-# 4. Simuler des attaques
-npm run simulate
-```
 
 ---
 
-## 🎯 Comptes par défaut
+##  Comptes par défaut
 
 | Utilisateur | Mot de passe | Rôle |
 |---|---|---|
@@ -131,7 +105,7 @@ npm run simulate
 
 ---
 
-## 📡 API REST — Endpoints
+##  API REST — Endpoints
 
 ### Auth
 | Méthode | Endpoint | Auth | Description |
@@ -166,7 +140,7 @@ npm run simulate
 
 ---
 
-## ⬡ GraphQL — Requêtes principales
+##  GraphQL — Requêtes principales
 
 ```graphql
 # Dashboard complet
@@ -208,7 +182,7 @@ mutation {
 
 ---
 
-## 📨 Kafka — Topics et événements
+##  Kafka — Topics et événements
 
 | Topic | Producer | Consumer | Déclencheur |
 |---|---|---|---|
@@ -218,7 +192,7 @@ mutation {
 
 ---
 
-## 🔍 Règles de détection
+##  Règles de détection
 
 | Règle | Condition | Type | Sévérité |
 |---|---|---|---|
@@ -230,31 +204,6 @@ mutation {
 
 ---
 
-## 🎬 Scénarios de démo
 
-```bash
-# Scénario 1 — Brute Force
-node scripts/simulate.js brute_force
 
-# Scénario 2 — IP Suspecte
-node scripts/simulate.js suspicious_ip
 
-# Scénario 3 — Attaque multi-vagues
-node scripts/simulate.js multi_wave
-
-# Tout + vérification GraphQL
-node scripts/simulate.js all
-```
-
----
-
-## 👥 Collaboration GitHub
-
-Chaque membre doit travailler sur sa branche :
-- `feat/auth-service` → Membre A
-- `feat/threat-service` → Membre B
-- `feat/alert-service` → Membre C
-- `feat/api-gateway` → Membre A
-- `feat/dashboard` → tous
-
-Commits clairs : `feat(auth): add JWT validation`, `fix(kafka): retry on disconnect`
